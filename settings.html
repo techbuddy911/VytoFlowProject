@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FinanceAI — Settings</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="https://cdn3d.iconscout.com/3d/premium/thumb/trend-up-3d-icon-png-download-9113234.png" type="image/x-icon">
+  <script defer src="app-lite.js"></script>
+
+  <style>
+    /* page-specific */
+    .fade-in { animation: fadeIn .32s ease both; }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(8px) } to { opacity:1; transform:none } }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .card {
+      background: #071827;
+      border-radius: 12px;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+    }
+
+    .section-title { font-weight:700; margin-bottom:8px; }
+    .muted { color: #9aa8b3; font-size:0.95rem; }
+
+    form.settings-form { display:flex; flex-direction:column; gap:14px; }
+    .row { display:flex; gap:12px; align-items:center; }
+    .row > label { min-width:120px; color:#cbd5e1; font-weight:600; }
+    input[type="text"], input[type="email"], select {
+      background: #071827; border:1px solid #122430; padding:10px 12px; color:#e6eef6; border-radius:8px; width:100%;
+    }
+
+    .toggle {
+      width:48px; height:28px; background:#111827; border-radius:999px; padding:3px; position:relative; cursor:pointer;
+      display:inline-block; vertical-align: middle;
+    }
+    .toggle .knob {
+      width:22px; height:22px; background:#fff; border-radius:50%; position:absolute; left:3px; top:3px; transition:all .18s ease;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+    }
+    .toggle.on { background: linear-gradient(90deg,#22c55e,#4ade80); }
+    .toggle.on .knob { left:23px; background:#030712; }
+
+    .save-row { display:flex; gap:12px; justify-content:flex-end; margin-top:6px; }
+    .btn {
+      border-radius: 999px; padding:10px 14px; border:none; cursor:pointer; font-weight:700;
+      background: linear-gradient(90deg,#22c55e,#4ade80); color:#071827;
+    }
+    .btn.secondary {
+      background: transparent; border: 1px solid rgba(255,255,255,0.06); color:#cbd5e1;
+    }
+
+    .danger { background: linear-gradient(90deg,#ef4444,#f97316); color:white; }
+
+    .help { font-size:0.9rem; color:#91a3b3; margin-top:6px; }
+
+    @media (max-width: 980px) {
+      .settings-grid { grid-template-columns: 1fr; }
+      .row > label { min-width: 100px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-logo">
+      <img src="https://cdn3d.iconscout.com/3d/premium/thumb/trend-up-3d-icon-png-download-9113234.png" alt="FinanceAI">
+      <h2>FinanceAI</h2>
+    </div>
+
+    <div class="nav-links">
+      <h4><a href="#">Login</a></h4>
+      <h4><a href="#">Sign Up</a></h4>
+    </div>
+
+    <div id="user-profile" style="display:none; align-items:center; gap:10px;">
+      <span id="user-name" style="font-weight:600; color:#4ef38b">Lokesh</span>
+      <button id="logout-btn" class="nav-btn logout" onclick="confirmLogout()">Logout</button>
+    </div>
+  </nav>
+
+  <aside class="sidebar">
+    <div class="gooey"></div>
+    <ul class="menu">
+      <li onclick="location.href='dashboard.html'">📊 Dashboard</li>
+      <li onclick="location.href='expenses.html'">💸 Expenses</li>
+      <li onclick="location.href='budget.html'">📁 Budget</li>
+      <li onclick="location.href='investments.html'">📈 Investments</li>
+      <li onclick="location.href='coach.html'">🤖 AI Coach</li>
+      <li onclick="location.href='achievements.html'">🏆 Achievements</li>
+      <li onclick="location.href='learning.html'">📚 Financial Learning</li>
+    </ul>
+    <div class="settings" onclick="location.href='settings.html'">⚙ Settings</div>
+  </aside>
+
+  <main class="main-area">
+    <div class="fade-in">
+      <h1>Settings</h1>
+      <p class="muted">Control account, appearance, privacy & AI preferences.</p>
+
+      <div class="settings-grid" style="margin-top:18px;">
+        <!-- left: main settings -->
+        <div>
+          <div class="card">
+            <div class="section-title">Account</div>
+            <form id="settings-form" class="settings-form" onsubmit="event.preventDefault(); saveSettings()">
+
+              <div class="row">
+                <label for="fullName">Full name</label>
+                <input id="fullName" name="fullName" type="text" placeholder="Your name">
+              </div>
+
+              <div class="row">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com">
+              </div>
+
+              <div class="row">
+                <label for="currency">Currency</label>
+                <select id="currency" name="currency">
+                  <option value="INR">INR — ₹</option>
+                  <option value="USD">USD — $</option>
+                  <option value="EUR">EUR — €</option>
+                </select>
+              </div>
+
+              <div class="row">
+                <label for="timezone">Timezone</label>
+                <select id="timezone" name="timezone">
+                  <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
+                  <option value="UTC">UTC</option>
+                  <option value="America/New_York">America/New_York</option>
+                </select>
+              </div>
+
+              <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03)">
+
+              <div class="section-title">Security & Privacy</div>
+
+              <div class="row">
+                <label>Require 2FA</label>
+                <div id="toggle-2fa" class="toggle" role="button" tabindex="0" onclick="toggleOption('twoFA')">
+                  <div class="knob"></div>
+                </div>
+              </div>
+
+              <div class="row">
+                <label>Data sharing with AI</label>
+                <div id="toggle-ai" class="toggle" role="button" tabindex="0" onclick="toggleOption('aiShare')">
+                  <div class="knob"></div>
+                </div>
+              </div>
+              <div class="help">If enabled, your anonymized financial data will be used to generate personalized AI insights.</div>
+
+              <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03)">
+
+              <div class="section-title">Notifications</div>
+
+              <div class="row">
+                <label>Bill reminders</label>
+                <div id="toggle-reminders" class="toggle" role="button" tabindex="0" onclick="toggleOption('reminders')"><div class="knob"></div></div>
+              </div>
+
+              <div class="row">
+                <label>Weekly summary</label>
+                <div id="toggle-weekly" class="toggle" role="button" tabindex="0" onclick="toggleOption('weeklySummary')"><div class="knob"></div></div>
+              </div>
+
+              <div class="save-row">
+                <button type="button" class="btn secondary" onclick="loadSettings()">Reset to saved</button>
+                <button type="submit" class="btn">Save settings</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card" style="margin-top:14px;">
+            <div class="section-title">Export & Account</div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn secondary" onclick="exportData()">Export data (JSON)</button>
+              <button class="btn secondary" onclick="downloadCSV()">Download CSV</button>
+              <button class="btn danger" onclick="deleteAccount()">Delete account</button>
+            </div>
+
+            <p class="help" style="margin-top:10px">Export a backup of your data or permanently delete your account. Deletion is irreversible.</p>
+          </div>
+        </div>
+
+        <!-- right: quick info card -->
+        <aside>
+          <div class="card">
+            <div class="section-title">Preferences snapshot</div>
+            <div id="prefs-snapshot" class="muted">Loading…</div>
+            <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03); margin:12px 0">
+            <div class="section-title">Security</div>
+            <p class="muted">2FA disabled — recommended for better protection.</p>
+            <div style="margin-top:12px"><button class="btn" onclick="enable2FA()">Enable 2FA</button></div>
+          </div>
+
+          <div class="card" style="margin-top:14px;">
+            <div class="section-title">Connected apps</div>
+            <p class="muted">No connected bank accounts. You can connect banks or enable SMS parsing later.</p>
+            <div style="margin-top:10px"><button class="btn secondary" onclick="alert('Connect bank mock — implement OAuth in backend')">Connect Bank (mock)</button></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- small modals reused from app -->
+  <div id="login-modal" class="modal-overlay" style="display:none">
+    <div class="modal-box">
+      <h2>Login</h2>
+      <form onsubmit="event.preventDefault(); alert('Static demo — connect to your backend here.')">
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit" class="modal-btn">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="signup-modal" class="modal-overlay" style="display:none">
+    <div class="modal-box">
+      <h2>Create Account</h2>
+      <form onsubmit="event.preventDefault(); alert('Static demo — connect to your backend here.')">
+        <input type="text" placeholder="Full name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit" class="modal-btn">Signup</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>
